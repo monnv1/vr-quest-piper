@@ -1,0 +1,33 @@
+[project]
+name = "xrobot-piper-host"
+version = "0.1.0"
+description = "Windows host diagnostics for XRoboToolkit Quest and AgileX Piper"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    "cmake>=3.14",
+    "pybind11>=2.12",
+    "python-can>=4.4",
+    "python-can-agx-cando",
+    "pyagxarm",
+    "setuptools>=70",
+    "xrobotoolkit-sdk",
+]
+
+[project.scripts]
+xrobot-check = "xrobot_piper_host.check_environment:main"
+xrobot-check-xr = "xrobot_piper_host.check_xr:main"
+xrobot-check-piper = "xrobot_piper_host.check_piper:main"
+xrobot-teleop-piper = "xrobot_piper_host.teleop_piper:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+package = true
+no-build-isolation-package = ["xrobotoolkit-sdk"]
+
+[tool.uv.sources]
+python-can-agx-cando = { path = "third_party/python-can-agx-cando" }
+pyagxarm = { path = "third_party/pyAgxArm" }
+xrobotoolkit-sdk = { path = "third_party/XRoboToolkit-PC-Service-Pybind" }

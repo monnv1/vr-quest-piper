@@ -1,0 +1,18 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 654b7b6..e037acc 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -11,0 +12,6 @@ include(GNUInstallDirs) # Add this line
++execute_process(
++  COMMAND ${PYTHON_EXECUTABLE} -m pybind11 --cmakedir
++  OUTPUT_VARIABLE pybind11_DIR
++  OUTPUT_STRIP_TRAILING_WHITESPACE
++  COMMAND_ERROR_IS_FATAL ANY
++)
+diff --git a/setup.py b/setup.py
+index 0cd2b10..0bb47d3 100644
+--- a/setup.py
++++ b/setup.py
+@@ -70,0 +71,2 @@ class CMakeBuild(build_ext):
++        if platform.system() == "Windows":
++            shutil.copy2(os.path.join(ext.sourcedir, "lib", "PXREARobotSDK.dll"), extdir)
